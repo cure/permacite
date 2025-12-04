@@ -66,8 +66,8 @@ document.addEventListener('DOMContentLoaded', function() {
     var parser = document.createElement('a');
     parser.href = url;
 
-    var q = parser.search.replace(/^.*(q=.*?)[&|$].*/,"$1");
-    var hl = parser.search.replace(/^.*(hl=.*?)[&|$].*/,"$1");
+    var q = parser.search.replace(/^.*[?&](q=.*?)(?:&|$).*/,"$1");
+    var hl = parser.search.replace(/^.*[?&](hl=.*?)(?:&|$).*/,"$1");
 
     if (!parser.hostname.match(/^scholar.google.com/)) {
       renderWarning("Error - this is not a Google Scholar URL!");
